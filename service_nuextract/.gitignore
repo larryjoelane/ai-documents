@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test / type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Env
+.env
+
+# Service-specific
+.hf-cache/
+models/
+*.log
+# built wheel artifacts (the build scripts install into the venv, but if you
+# output .whl files into wheels/ for distribution, keep them out of git)
+wheels/*.whl

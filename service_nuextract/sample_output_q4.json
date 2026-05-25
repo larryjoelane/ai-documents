@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "backend": "gguf",
+    "quant": "Q4_K_M",
+    "model": "numind/NuExtract-v1.5",
+    "extract_seconds": 92.8,
+    "sanitizer": "strip_currency_symbols ($ removed from input)",
+    "note": "All dollar values extracted correctly. Known issue: per_conveyance and catastrophe_limit actually belong to the Inland Marine coverage in the source, but the model attributed all four limits to the first coverage (Commercial General Liability) and left the second coverage's limits empty."
+  },
+  "date_issued": "05/03/2025",
+  "producer": {
+    "name": "Harbor Risk Advisors",
+    "phone": "(312) 555-9908",
+    "email": "dohara@harborrisk.com"
+  },
+  "named_insured": "Globex Logistics Corporation",
+  "insurers": [
+    {
+      "name": "Midwest Casualty & Indemnity",
+      "naic_number": "22113"
+    },
+    {
+      "name": "Transcontinental Marine Insurance",
+      "naic_number": "44907"
+    }
+  ],
+  "coverages": [
+    {
+      "type": "Commercial General Liability",
+      "policy_number": "GL-MW-771203",
+      "effective_date": "05/01/2025",
+      "expiration_date": "08/01/2025",
+      "limits": {
+        "each_occurrence": "2,000,000",
+        "general_aggregate": "4,000,000",
+        "per_conveyance": "500,000",
+        "catastrophe_limit": "2,500,000"
+      }
+    },
+    {
+      "type": "Inland Marine",
+      "policy_number": "CARGO-2025-66821",
+      "effective_date": "05/01/2025",
+      "expiration_date": "08/01/2025",
+      "limits": {
+        "each_occurrence": "",
+        "general_aggregate": "",
+        "per_conveyance": "",
+        "catastrophe_limit": ""
+      }
+    }
+  ],
+  "certificate_holder": "Riverside Distribution Co."
+}

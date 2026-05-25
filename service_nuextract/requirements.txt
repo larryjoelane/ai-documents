@@ -1,0 +1,23 @@
+# We load NuExtract via transformers' NATIVE Phi3 architecture (no
+# trust_remote_code), so we are NOT bound to Microsoft's vendored
+# modeling_phi3.py. That file calls the removed past_key_values.seen_tokens
+# and breaks on modern transformers; the native Phi3 class does not. This lets
+# us track current transformers freely. (Native Phi3 added in 4.41.0.)
+transformers>=4.46
+torch>=2.4.0
+accelerate>=1.0.0
+huggingface_hub>=0.26
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+python-dotenv>=1.0.1
+
+# Optional GGUF backend (NUEXTRACT_BACKEND=gguf): runs a 4-bit quantized
+# NuExtract via llama.cpp. Much smaller (~2.4GB) and far faster on CPU than the
+# PyTorch path. Install the prebuilt CPU wheel (avoids a long C++ build and the
+# Windows long-path extraction failure):
+#   pip install "llama-cpp-python==0.3.2" --prefer-binary \
+#     --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+# Pinned to 0.3.2: the 0.3.23 prebuilt wheel crashes with STATUS_ILLEGAL_
+# INSTRUCTION (0xc000001d) on 13th-gen Intel hybrid CPUs.
+llama-cpp-python==0.3.2
